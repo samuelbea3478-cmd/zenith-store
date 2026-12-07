@@ -3,80 +3,126 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENITH | Streetwear & Sneakers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENITH | Premium Store</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
-.logo{font-size:30px;font-weight:900;letter-spacing:5px}
-nav a{color:white;text-decoration:none;margin-left:25px;font-size:13px}
-.hero{min-height:520px;display:flex;flex-direction:column;justify-content:center;padding:70px 10%;background:linear-gradient(90deg,#090909,#161616)}
-.hero p{color:#aaa;letter-spacing:4px;font-size:12px}
-.hero h1{font-size:clamp(50px,9vw,100px);margin:20px 0;letter-spacing:5px}
-.hero button,.buy{background:white;color:black;border:0;padding:16px 28px;font-weight:bold;cursor:pointer}
+header{height:85px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929}
+.logo{font-size:30px;font-weight:900;letter-spacing:7px}
+header a{color:white;text-decoration:none;font-size:12px}
+.hero{padding:110px 8%;background:linear-gradient(110deg,#090909,#252525);min-height:390px}
+.hero p{color:#aaa;letter-spacing:4px;font-size:11px}
+.hero h1{font-size:clamp(55px,10vw,100px);letter-spacing:5px;margin:20px 0}
+.hero button{padding:15px 25px;background:white;color:black;border:0;font-weight:bold;cursor:pointer;margin-top:25px}
 section{padding:65px 7%}
-h2{font-size:30px;margin-bottom:35px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:25px}
-.product{background:#151515;padding:15px}
-.product img{width:100%;height:230px;object-fit:cover;background:#222}
-.product h3{margin:17px 0 8px}
-.price{color:#aaa;margin-bottom:15px}
-.buy{width:100%}
-#cart{position:fixed;right:20px;bottom:20px;background:white;color:black;padding:15px 20px;font-weight:bold;border:0}
-footer{text-align:center;padding:35px;color:#777;border-top:1px solid #292929}
+h2{font-size:30px;margin-bottom:12px}
+.sub{color:#888;font-size:13px;margin-bottom:30px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.filters button{padding:12px 17px;border:1px solid #444;background:transparent;color:white;cursor:pointer}
+.filters button.active,.filters button:hover{background:white;color:black}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.product{background:#151515;padding:14px}
+.photo{height:250px;background:#222;display:flex;align-items:center;justify-content:center;color:#888;text-align:center;font-size:12px;padding:15px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.product h3{margin:17px 0 8px;font-size:16px}
+.product p{color:#aaa;font-size:13px;margin-bottom:15px}
+footer{padding:40px;text-align:center;color:#777;border-top:1px solid #292929;font-size:12px}
+#cart{position:fixed;right:20px;bottom:20px;background:white;color:black;border:0;padding:15px 20px;cursor:pointer;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">ZENITH</div>
-<nav><a href="#home">ACCUEIL</a><a href="#shop">BOUTIQUE</a></nav>
+<a href="#shop">DÉCOUVRIR LA BOUTIQUE</a>
 </header>
 
-<div class="hero" id="home">
-<p>STREETWEAR · SNEAKERS · LIFESTYLE</p>
-<h1>RISE ABOVE.</h1>
-<p>Découvrez une nouvelle vision du streetwear.</p>
-<br><br>
-<button onclick="document.getElementById('shop').scrollIntoView()">DÉCOUVRIR LA COLLECTION</button>
+<div class="hero">
+<p>PREMIUM FASHION & LIFESTYLE</p>
+<h1>ZENITH.</h1>
+<p>RISE ABOVE THE ORDINARY.</p>
+<button onclick="document.getElementById('shop').scrollIntoView()">EXPLORER LA COLLECTION</button>
 </div>
 
 <section id="shop">
-<h2>LA COLLECTION</h2>
+<h2>NOS MARQUES</h2>
+<p class="sub">Découvrez notre sélection par marque.</p>
+<div class="filters" id="filters"></div>
 <div class="products" id="products"></div>
 </section>
 
 <button id="cart" onclick="showCart()">PANIER (0)</button>
 
-<footer>ZENITH © 2026 — RISE ABOVE THE ORDINARY.</footer>
+<footer>
+ZENITH © 2026<br><br>
+RISE ABOVE THE ORDINARY.
+</footer>
 
 <script>
-const items=[
-{name:"Sneaker Essential",price:85,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
-{name:"Streetwear Edition",price:65,image:"https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600"},
-{name:"Urban Collection",price:45,image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600"},
-{name:"Premium Sneaker",price:110,image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600"}
+const brands=[
+"Tout","ALO","C.P. Company",
+"Ralph Lauren","Essentials","Maroquinerie"
 ];
+
+const products=[
+{name:"Doudoune",brand:"C.P. Company",price:null,image:""},
+{name:"Bonnet",brand:"C.P. Company",price:null,image:""},
+{name:"Ensemble",brand:"Ralph Lauren",price:null,image:""},
+{name:"Ensemble",brand:"Essentials",price:null,image:""},
+{name:"Ensemble",brand:"ALO",price:null,image:""},
+{name:"Sac à main",brand:"Maroquinerie",price:null,image:""},
+{name:"Sacoche",brand:"Maroquinerie",price:null,image:""}
+];
+
+let selected="Tout";
 let cart=[];
-const container=document.getElementById('products');
-items.forEach((p,i)=>{
-container.innerHTML+=`<div class="product">
-<img src="${p.image}" alt="${p.name}">
-<h3>${p.name}</h3>
-<p class="price">${p.price} €</p>
-<button class="buy" onclick="addToCart(${i})">AJOUTER AU PANIER</button>
-</div>`;
-});
-function addToCart(i){
-cart.push(items[i]);
-document.getElementById('cart').innerText=`PANIER (${cart.length})`;
+
+function renderFilters(){
+document.getElementById("filters").innerHTML=brands.map(b=>
+`<button class="${selected===b?'active':''}" onclick="selectBrand('${b}')">${b}</button>`
+).join("");
 }
+
+function selectBrand(brand){
+selected=brand;
+renderFilters();
+renderProducts();
+}
+
+function renderProducts(){
+const filtered=selected==="Tout"?products:products.filter(p=>p.brand===selected);
+document.getElementById("products").innerHTML=filtered.map(p=>{
+const i=products.indexOf(p);
+return `<article class="product">
+<div class="photo">
+${p.image?`<img src="${p.image}" alt="${p.name}">`:"PHOTO DU PRODUIT À AJOUTER"}
+</div>
+<h3>${p.brand} — ${p.name}</h3>
+<p>${p.price===null?"Prix à définir":p.price+" €"}</p>
+<button onclick="addCart(${i})" style="width:100%;padding:13px;cursor:pointer">
+AJOUTER AU PANIER
+</button>
+</article>`;
+}).join("");
+}
+
+function addCart(i){
+if(products[i].price===null){
+alert("Ce produit doit encore être configuré.");
+return;
+}
+cart.push(products[i]);
+document.getElementById("cart").innerText="PANIER ("+cart.length+")";
+}
+
 function showCart(){
 if(!cart.length){alert("Ton panier est vide.");return;}
 let total=cart.reduce((s,p)=>s+p.price,0);
-alert("Ton panier : "+cart.map(p=>p.name).join(", ")+"\nTotal : "+total+" €");
+alert("Articles : "+cart.map(p=>p.name).join(", ")+"\nTotal : "+total+" €");
 }
+
+renderFilters();
+renderProducts();
 </script>
 </body>
 </html>
-
